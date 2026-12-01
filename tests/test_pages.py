@@ -70,6 +70,16 @@ for slug in EXPECTED_SLUGS:
 check("all titles unique", len(titles) == len(set(titles)),
       f"{len(titles)} titles, {len(set(titles))} unique")
 
+# 4th-subject fail rule corrected: F in 4th = 0 bonus, NOT overall fail
+wrong_claims = ["মূল বা ৪র্থ) ফেল", "যেকোনো একটি বিষয়ে ফেল (F) করলে সামগ্রিক ফলাফল F হয়"]
+all_src = ""
+for slug in ["ssc-gpa-calculator", "hsc-gpa-calculator", "grading-scale"]:
+    all_src += open(os.path.join(ROOT, slug, "index.html"), encoding="utf-8").read()
+check("no wrong 4th-subject fail claim remains",
+      not any(w in all_src for w in wrong_claims))
+check("corrected 4th-subject fail rule present",
+      "৪র্থ বিষয়ে ফেল করলে বোনাস শূন্য হয়" in all_src)
+
 sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
 for slug in EXPECTED_SLUGS:
     url = BASE + "/" if not slug else BASE + "/" + slug + "/"
