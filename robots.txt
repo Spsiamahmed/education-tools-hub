@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://education-tools-hub.netlify.app/sitemap.xml

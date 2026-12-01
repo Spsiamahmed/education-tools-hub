@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://education-tools-hub.netlify.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/ssc-gpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/hsc-gpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/iub-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/ewu-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/nsu-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/brac-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/aiub-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/uiu-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/du-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/private-university-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/ugc-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/cgpa-to-percentage-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/percentage-to-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/semester-gpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/target-cgpa-calculator/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/grading-scale/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://education-tools-hub.netlify.app/developer/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>
