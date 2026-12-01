@@ -7,7 +7,7 @@
      C 2.00 (40-49), D 1.00 (33-39), F 0.00 (0-32).
    - GPA (5.00) = (sum of main-subject grade points + 4th-subject bonus) / number of main subjects.
      4th-subject bonus = sum over 4th subjects of max(0, GP - 2.00). Final GPA capped at 5.00.
-     Fail in ANY subject (main or 4th) => overall result F.
+     Fail in any MAIN subject => overall result F. F in the 4th subject => 0 bonus, NOT overall fail.
    - CGPA (4.00) = sum(credit x grade point) / sum(credit). Any F subject is flagged, never hidden.
 */
 (function () {
@@ -92,9 +92,6 @@
       if (isNaN(g)) return;
       mainSum += g;
       if (g === 0) failed = true;
-    });
-    subjects.forEach(function (s) {
-      if (s.isFourth && Number(s.gp) === 0) failed = true;
     });
     var bonus = fourthBonus(subjects);
     if (main.length === 0) {
@@ -312,7 +309,7 @@
         if (subjects.length === 0) {
           resBox.innerHTML = '<p class="muted">বিষয় যোগ করুন — নম্বর, গ্রেড বা পয়েন্ট দিন।</p>';
         } else if (r.failed) {
-          resBox.innerHTML = '<div class="res-big">F</div><p class="warn">কোনো একটি বিষয়ে ফেল (F) থাকায় সামগ্রিক ফলাফল F।</p><p>৪র্থ বিষয়ের বোনাস: <strong>+' + r.bonus.toFixed(2) + '</strong> &nbsp;|&nbsp; মূল বিষয়: <strong>' + r.mainCount + 'টি</strong></p>';
+          resBox.innerHTML = '<div class="res-big">F</div><p class="warn">কোনো একটি মূল বিষয়ে ফেল (F) থাকায় সামগ্রিক ফলাফল F।</p><p>৪র্থ বিষয়ের বোনাস: <strong>+' + r.bonus.toFixed(2) + '</strong> &nbsp;|&nbsp; মূল বিষয়: <strong>' + r.mainCount + 'টি</strong></p>';
         } else {
           resBox.innerHTML =
             '<div class="res-big">' + r.gpa.toFixed(2) + '</div>' +
