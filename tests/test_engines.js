@@ -40,16 +40,22 @@ check('GPA capped at 5.00', () => {
   eq(EDU.computeGPA5(subjects).gpa, 5);
 });
 
-// Fail rule: any F -> overall F (SSC/HSC, main and 4th)
+// Fail rule: F in a MAIN subject -> overall F; F in 4th subject -> 0 bonus, NOT fail
 check('Fail: F in a main subject -> overall F', () => {
   const subjects = [{ gp: 5, isFourth: false }, { gp: 0, isFourth: false }];
   const r = EDU.computeGPA5(subjects);
   eq(r.failed, true); eq(r.grade, 'F');
 });
-check('Fail: F in 4th subject -> overall F', () => {
+check('Fail: F in 4th subject -> NOT overall F (0 bonus)', () => {
   const subjects = [{ gp: 5, isFourth: false }, { gp: 0, isFourth: true }];
   const r = EDU.computeGPA5(subjects);
-  eq(r.failed, true); eq(r.grade, 'F');
+  eq(r.failed, false); eq(r.gpa, 5); eq(r.grade, 'A+');
+});
+check('Fail: mains 46.50 + 4th F -> GPA 4.23, not failed', () => {
+  const subjects = [5, 5, 5, 5, 5, 5, 4, 4, 3.5, 3, 2].map(gp => ({ gp, isFourth: false }));
+  subjects.push({ gp: 0, isFourth: true });
+  const r = EDU.computeGPA5(subjects);
+  eq(r.failed, false); eq(r.gpa, 4.23); eq(r.grade, 'A');
 });
 check('Fail: F subject flagged in CGPA', () => {
   const r = EDU.computeCGPA([{ credit: 3, gp: 4 }, { credit: 3, gp: 0 }]);
